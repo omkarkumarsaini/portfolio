@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Omkar Kumar Saini | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
@@ -11,18 +14,26 @@
 <nav>
   <strong class="grad">&lt;Omkar /&gt;</strong>
   <span>
-    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     <button id="theme" type="button" aria-label="Switch between dark and light theme">◐</button>
   </span>
 </nav>
 
-<header>
+<header class="hero">
+  <div class="photo"><img src="{% static 'images/profile.jpg' %}" alt="Omkar Kumar Saini" width="300" height="300"></div>
+  <div>
   <p class="pill">Computer Science undergraduate · Bhopal</p>
   <h1>Hi, I'm <span class="grad">Omkar Kumar Saini</span></h1>
   <p class="typing">I build <span id="typed">web applications</span><span class="cursor">|</span></p>
   <p class="intro">B.Tech student at SISTec (2024–2028), working with Python, Django and PostgreSQL to turn ideas into working web applications.</p>
   <a class="button" href="#projects">See my work</a>
   <a class="button outline" href="#contact">Get in touch</a>
+  <p class="social">
+    <a href="https://github.com/omkarkumarsaini" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/omkar-kumar-saini-71288339a" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://leetcode.com/u/omkarkrsaini/" target="_blank" rel="noopener">LeetCode ↗</a>
+  </p>
+  </div>
 </header>
 
 <main>
@@ -31,6 +42,7 @@
     <div class="grid">
       {% for p in projects %}
       <article class="card">
+        {% if p.file_type %}<img class="shot" src="{% url 'uploaded_file' 'project' p.pk %}" alt="Screenshot of {{ p.title }}" loading="lazy">{% endif %}
         <span class="number">0{{ forloop.counter }}</span>
         <h3>{{ p.title }}</h3>
         <p class="tech">{{ p.tech }}</p>
@@ -50,11 +62,25 @@
     </div>
   </section>
 
+  <section id="certificates" class="reveal">
+    <h2>Certificates</h2>
+    <div class="grid">
+      {% for c in certificates %}
+      <div class="card">
+        {% if c.file_type == "image/png" or c.file_type == "image/jpeg" %}<img class="shot" src="{% url 'uploaded_file' 'certificate' c.pk %}" alt="{{ c.title }} certificate" loading="lazy">{% endif %}
+        <h3>{{ c.title }}</h3>
+        <p class="tech">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</p>
+        {% if c.file_type %}<p><a href="{% url 'uploaded_file' 'certificate' c.pk %}" target="_blank">View certificate →</a></p>{% endif %}
+        {% if c.link %}<p><a href="{{ c.link }}" target="_blank" rel="noopener">Verify →</a></p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
   <section id="journey" class="reveal">
     <h2>Journey</h2>
     <ul class="timeline">
       <li><strong>B.Tech, Computer Science and Engineering</strong><br>SISTec, Bhopal · 2024–2028 · CGPA 7.5</li>
-      <li><strong>Certifications</strong><br>Python Essentials 1 and 2 · Programming in Java (95%)</li>
       <li><strong>Hackathons</strong><br>Took part in multiple hackathons, solving problems as a team against the clock.</li>
     </ul>
   </section>
