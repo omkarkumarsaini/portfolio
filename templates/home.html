@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omkar Kumar Saini | Portfolio</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Omkar Kumar Saini</h1>
+    <p class="role">Python and Django developer</p>
+    <p>Computer Science and Engineering undergraduate at SISTec, Bhopal (2024–2028), building web applications with Django and PostgreSQL.</p>
+    <p><a href="mailto:omkarkumarsaini2006@gmail.com">omkarkumarsaini2006@gmail.com</a></p>
+  </header>
+
+  <h2>Projects</h2>
+  {% for p in projects %}
+  <article>
+    <h3>{{ p.title }}</h3>
+    <p class="tech">{{ p.tech }}</p>
+    <p>{{ p.description }}</p>
+    {% if p.link %}<a href="{{ p.link }}">View project</a>{% endif %}
+  </article>
+  {% endfor %}
+
+  <h2>Skills</h2>
+  <dl>
+    {% for s in skills %}<dt>{{ s.category }}</dt><dd>{{ s.items }}</dd>{% endfor %}
+  </dl>
+
+  <h2>Contact me</h2>
+  {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send message</button>
+  </form>
+</main>
+</body>
+</html>
